@@ -1,0 +1,46 @@
+# REQUISITO: Matriz con 4 recursos y sus horas
+# Estructura: [Nombre, Lunes, Martes, Miércoles, Jueves, Viernes]
+
+matriz_asistencia = [
+    ["Ana Gómez", 8, 9, 8, 8, 8],       # Total: 41 horas
+    ["Carlos Pérez", 8, 8, 7, 8, 6],    # Total: 37 horas
+    ["María López", 9, 10, 8, 9, 8],    # Total: 44 horas
+    ["Juan Torres", 8, 8, 8, 8, 8]      # Total: 40 horas
+]
+
+# Umbral de horas estándar de la empresa
+UMBRAL_HORAS = 40
+
+
+# REQUISITO: Módulo (función) de procesamiento
+
+def procesar_jornada_laboral(matriz_datos):
+    """
+    Calcula el total de horas semanales por recurso 
+    y clasifica su jornada según el umbral establecido.
+    """
+    print(f"{'RECURSO':<20} | {'HORAS TOTALES':<15} | {'CLASIFICACIÓN'}")
+    print("-" * 55)
+    
+    for fila in matriz_datos:
+        # El nombre está en la primera posición
+        nombre = fila[0]
+        
+        # Las horas son los elementos numéricos restantes (del índice 1 en adelante)
+        # REQUISITO: Lógica de negocio (Suma de horas)
+        total_horas = sum(fila[1:])
+        
+        # REQUISITO: Lógica de negocio (Clasificación)
+        if total_horas > UMBRAL_HORAS:
+            clasificacion = "Sobretiempo"
+        else:
+            clasificacion = "Horario Estándar"
+            
+        # REQUISITO: Salida por pantalla
+        print(f"{nombre:<20} | {total_horas:<15} | {clasificacion}")
+
+
+# Ejecución del programa
+
+print("### REPORTES DE JORNADA LABORAL SEMANAL ###\n")
+procesar_jornada_laboral(matriz_asistencia)
